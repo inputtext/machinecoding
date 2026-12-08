@@ -159,7 +159,7 @@ export default function AIAssistant({ isOpen, onClose }) {
 
         <div className="ai-chat-context">
           <Sparkles size={14} />
-          <span>Your private study session · secured by Clerk.</span>
+          <span>You're signed in · your session is verified by Clerk.</span>
         </div>
 
         <div className="ai-chat-messages" aria-live="polite">
