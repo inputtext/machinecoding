@@ -112,7 +112,9 @@ export default function StudyMap({ selectedTopic, onSelectTopic }) {
           return (
             <button
               className={
-                "map-node " +
+                "map-node map-node-" +
+                topic.id +
+                " " +
                 topic.color +
                 (isActive ? " is-selected" : "")
               }
