@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useAuth, UserButton } from "@clerk/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -17,6 +18,7 @@ import Logo from "./components/Logo.jsx";
 import FeatureTile from "./components/FeatureTile.jsx";
 import StudyMap from "./components/StudyMap.jsx";
 import AIAssistant from "./components/AIAssistant.jsx";
+import AuthScreen from "./components/AuthScreen.jsx";
 import { members, quickActions } from "./data/studyData.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +32,25 @@ const navigation = [
 ];
 
 export default function App() {
+  const { isLoaded, isSignedIn } = useAuth();
+
+  if (!isLoaded) {
+    return (
+      <main className="auth-loading-screen">
+        <span className="auth-loading-mark"><span /></span>
+        <p>Getting your study space ready...</p>
+      </main>
+    );
+  }
+
+  if (!isSignedIn) {
+    return <AuthScreen />;
+  }
+
+  return <StudyCircleApp />;
+}
+
+function StudyCircleApp() {
   const pageRef = useRef(null);
   const [selectedTopic, setSelectedTopic] = useState("algorithms");
   const [activeNav, setActiveNav] = useState("Home");
@@ -163,10 +184,9 @@ export default function App() {
                 <Bell size={18} />
                 <span className="notification-dot" />
               </button>
-              <button className="profile-button" type="button" onClick={handleNotice}>
-                <span className="profile-avatar">PK</span>
-                <span className="profile-name">My space</span>
-              </button>
+              <div className="clerk-profile-button">
+                <UserButton showName />
+              </div>
               <button
                 className="mobile-menu-button"
                 type="button"
