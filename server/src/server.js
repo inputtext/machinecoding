@@ -48,7 +48,7 @@ async function startServer() {
       root: path.join(projectRoot, "client"),
       server: {
         middlewareMode: true,
-        hmr: { server: httpServer },
+        ws: { server: httpServer },
       },
       appType: "spa",
     });
