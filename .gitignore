@@ -8,3 +8,10 @@ dist/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local environment files (keep API keys out of Git)
+.env
+.env.*
+!.env.example
+server/.env
+client/.env
