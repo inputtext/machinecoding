@@ -6,7 +6,7 @@ import {
   ArrowUpRight,
   Bell,
   Check,
-  CircleHelp,
+  CircleQuestionMark,
   Menu,
   Plus,
   Sparkles,
@@ -231,7 +231,7 @@ export default function App() {
               </section>
 
               <div className="side-note">
-                <CircleHelp size={15} />
+                <CircleQuestionMark size={15} />
                 <span>Good questions make great study sessions.</span>
               </div>
             </aside>
