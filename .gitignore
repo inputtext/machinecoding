@@ -2,12 +2,6 @@ node_modules/
 client/node_modules/
 client/dist/
 dist/
-.env
-.env.*
-!.env.example
-.DS_Store
-Thumbs.db
-.vscode/
 
 # Local environment files (keep API keys out of Git)
 .env
@@ -15,3 +9,7 @@ Thumbs.db
 !.env.example
 server/.env
 client/.env
+
+.DS_Store
+Thumbs.db
+.vscode/
