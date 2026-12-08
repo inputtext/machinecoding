@@ -2,7 +2,7 @@ import {
   BookOpen,
   Brain,
   Calculator,
-  Code2,
+  Code,
   Database,
   Search,
   Sparkles,
@@ -54,7 +54,7 @@ export const studyTopics = [
   {
     id: "algorithms",
     name: "Algorithms",
-    icon: Code2,
+    icon: Code,
     x: 24,
     y: 55,
     color: "topic-lilac",
