@@ -1,0 +1,14 @@
+{
+  "name": "machinecoding",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
