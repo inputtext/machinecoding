@@ -328,7 +328,8 @@ input:focus-visible {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 17px;
+  /* Keep each section visually separate, especially below the feature tiles. */
+  gap: 25px;
   padding: 13px 6px 7px 7px;
 }
 
@@ -381,13 +382,14 @@ input:focus-visible {
 .quick-actions-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .feature-tile {
   position: relative;
   display: flex;
-  min-height: 139px;
+  min-height: 142px;
+  min-width: 0;
   flex-direction: column;
   justify-content: space-between;
   padding: 14px 14px 13px;
@@ -433,6 +435,7 @@ input:focus-visible {
 
 .tile-copy {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 5px;
 }
@@ -440,15 +443,17 @@ input:focus-visible {
 .tile-copy strong {
   font-family: "Space Grotesk", sans-serif;
   font-size: 13px;
+  line-height: 1.25;
   letter-spacing: -0.25px;
 }
 
 .tile-copy > span {
   max-width: 150px;
   color: inherit;
-  opacity: 0.72;
+  opacity: 0.78;
   font-size: 10px;
-  line-height: 1.4;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .tile-arrow {
@@ -466,9 +471,10 @@ input:focus-visible {
 
 .members-section {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 11px;
-  padding: 2px 4px 0;
+  gap: 12px;
+  padding: 3px 4px 0;
 }
 
 .section-row {
@@ -480,13 +486,15 @@ input:focus-visible {
 
 .section-row > div {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .section-row strong {
   font-family: "Space Grotesk", sans-serif;
   font-size: 13px;
+  line-height: 1.25;
 }
 
 .section-row span {
@@ -514,8 +522,9 @@ input:focus-visible {
 
 .member-list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
 }
 
 .online-member {
@@ -564,7 +573,8 @@ input:focus-visible {
 
 .focus-card {
   display: grid;
-  grid-template-columns: 38px 1fr auto;
+  min-width: 0;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   padding: 12px;
@@ -589,7 +599,7 @@ input:focus-visible {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .focus-copy span {
@@ -600,10 +610,9 @@ input:focus-visible {
 }
 
 .focus-copy strong {
-  overflow: hidden;
   font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .focus-copy small {
@@ -755,8 +764,8 @@ input:focus-visible {
 
 .map-stage {
   position: relative;
-  height: clamp(330px, 35vw, 405px);
-  min-height: 330px;
+  height: clamp(360px, 35vw, 405px);
+  min-height: 360px;
   margin-top: 14px;
   overflow: hidden;
   border: 1px solid rgba(71, 66, 112, 0.1);
@@ -1004,9 +1013,10 @@ input:focus-visible {
 
 .map-bottom {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px 16px;
   margin-top: 13px;
   padding: 12px 13px;
   border: 1px solid rgba(35, 33, 45, 0.08);
@@ -1016,7 +1026,8 @@ input:focus-visible {
 
 .selected-topic {
   display: flex;
-  min-width: 0;
+  min-width: 180px;
+  flex: 1 1 180px;
   align-items: center;
   gap: 9px;
 }
@@ -1063,10 +1074,12 @@ input:focus-visible {
 
 .popular-topics {
   display: flex;
+  min-width: 0;
+  flex: 1 1 260px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 5px;
+  gap: 6px;
 }
 
 .popular-label {
@@ -1098,9 +1111,10 @@ input:focus-visible {
 
 .topic-detail {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 9px 12px;
   margin-top: 10px;
   padding: 0 3px;
 }
@@ -1119,6 +1133,7 @@ input:focus-visible {
 .topic-detail span {
   color: #77728e;
   font-size: 9px;
+  line-height: 1.5;
 }
 
 .topic-detail a {
@@ -1543,8 +1558,8 @@ input:focus-visible {
   }
 
   .map-stage {
-    height: 390px;
-    min-height: 390px;
+    height: 400px;
+    min-height: 400px;
     margin-top: 11px;
   }
 
@@ -1592,9 +1607,20 @@ input:focus-visible {
     font-size: 7px;
   }
 
+  .map-node-systems {
+    left: 27% !important;
+    top: 82% !important;
+  }
+
+  .map-node-ai {
+    left: 77% !important;
+    top: 82% !important;
+  }
+
   .map-new-topic {
     bottom: 3%;
     left: 50%;
+    padding: 7px 9px;
     font-size: 7px;
   }
 
