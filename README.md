@@ -9,14 +9,18 @@ The visual direction takes inspiration from the supplied reference: soft lavende
 - Responsive React landing page
 - Reusable feature tiles and brand component
 - Interactive subject map with selectable topics and search
-- Public AI chat panel with suggested questions and multi-turn chat
+- Clerk sign-up/sign-in gate with a StudyCircle-themed authentication screen
+- Clerk user profile menu and sign-out controls
+- Protected dashboard and AI assistant access
+- Clerk session token verification in Express
+- AI chat panel with suggested questions and multi-turn chat
 - Express API proxy for Groq chat completions
 - Backend-only Groq API key handling
 - Per-IP chat rate limiting
 - GSAP entrance and scroll animations
 - Reduced-motion support
 
-No login is required to use the AI chat. Study-room collaboration, uploads, document-aware answers and learning analytics will be developed in later milestones. The current AI chat answers general questions and does not yet read uploaded study materials.
+Users must create an account or sign in with Clerk before entering the dashboard. The current AI assistant is a general study helper; it does not yet read uploaded documents. Real-time study-room messaging, uploads, document-aware answers and learning analytics will be developed in later milestones.
 
 ## Tech
 
@@ -46,17 +50,36 @@ npm run build
 npm run preview
 ~~~
 
-## Backend environment variables
+## Environment variables
 
-The Groq API key belongs on the backend only. Do not put it in the React client or name it with a `VITE_` prefix.
+### 1. Clerk frontend key
 
-The server loads either the project-root `.env` or `server/.env`. If you already created the root `.env`, you can keep the key there. Otherwise, on Windows PowerShell run:
+Copy the client template:
 
 ```powershell
-Copy-Item server/.env.example server/.env
+Copy-Item client/.env.example client/.env
 ```
 
-Then open the environment file you chose and set:
+In Clerk Dashboard → API keys, copy the **Publishable key** and place it in `client/.env`:
+
+```env
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_your_publishable_key
+```
+
+### 2. Clerk backend keys
+
+Open `server/.env` (create it from `server/.env.example` if needed) and add both Clerk keys from the same Clerk application:
+
+```env
+CLERK_PUBLISHABLE_KEY=pk_test_your_publishable_key
+CLERK_SECRET_KEY=sk_test_your_secret_key
+```
+
+The publishable key is used by the browser and backend SDK. The secret key must stay on the server and must never use a `VITE_` prefix.
+
+### 3. Keep your existing Groq settings
+
+Keep your existing Groq settings in `server/.env`:
 
 ```env
 GROQ_API_KEY=your_actual_groq_api_key
@@ -64,11 +87,13 @@ GROQ_MODEL=openai/gpt-oss-120b
 PORT=5000
 ```
 
-The committed `server/.env.example` is only a template. Your real `.env` is ignored by Git and must never be committed or shared. Restart the dev server after changing environment variables.
+Use development keys from your Clerk development instance while working locally. The real `client/.env` and `server/.env` files are ignored by Git. Do not commit or share either file.
+
+Restart the dev server after adding or changing environment variables.
 
 ### AI chat API
 
-The browser sends chat history to `POST /api/ai/chat`. Express validates the message list, applies a small per-IP rate limit, and calls Groq from the server. The API key is never sent to the browser.
+The browser sends chat history and its Clerk session token to `POST /api/ai/chat`. Express verifies the session with Clerk, validates the message list, applies a small per-IP rate limit, and calls Groq from the server. Neither the Clerk secret key nor Groq API key is sent to the browser.
 
 The current assistant is a general study helper. It does not yet have access to uploaded documents; document-aware answers will be added with the materials/RAG milestone.
 
@@ -81,6 +106,7 @@ machinecoding/
 │   └── src/
 │       ├── components/
 │       │   ├── AIAssistant.jsx
+│       │   ├── AuthScreen.jsx
 │       │   ├── FeatureTile.jsx
 │       │   ├── Logo.jsx
 │       │   └── StudyMap.jsx
@@ -102,9 +128,10 @@ machinecoding/
 
 - **client/src/data/studyData.js** — edit feature tiles, example members, subjects and shared materials.
 - **client/src/components/StudyMap.jsx** — map nodes, search and selected-subject details.
-- **client/src/components/AIAssistant.jsx** — chat panel, message history, loading states and request handling.
-- **client/src/App.jsx** — page layout, navigation, assistant open/close controls and GSAP animation timeline.
-- **server/src/routes/ai.routes.js** — public AI endpoint validation and rate limiting.
+- **client/src/components/AuthScreen.jsx** — signed-out experience with Clerk sign-in and sign-up.
+- **client/src/components/AIAssistant.jsx** — chat panel, message history, loading states and authenticated request handling.
+- **client/src/App.jsx** — authentication gate, page layout, navigation and GSAP animation timeline.
+- **server/src/routes/ai.routes.js** — Clerk-protected AI endpoint validation and rate limiting.
 - **server/src/services/groq.service.js** — server-side Groq request and error handling.
 - **server/src/server.js** — Express server, environment loading and Vite integration.
 - **client/src/styles.css** — colour palette, spacing, responsive layout, shadows and component styling.
@@ -115,8 +142,8 @@ GSAP animates the initial page entrance and reveals the lower feature cards when
 
 ## Next milestones
 
-1. Add Socket.IO messaging and live room presence without requiring login for the first demo.
-2. Add optional accounts and persistent study rooms.
+1. Add Socket.IO messaging and live room presence for authenticated study-room members.
+2. Add persistent study rooms and member management.
 3. Add PDF uploads, text extraction and document chunking.
 4. Add retrieval-augmented answers so the AI can cite uploaded study material.
 5. Add learning activity and progress tracking.
