@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useAuth } from "@clerk/react";
 import {
   Bot,
   Check,
@@ -23,6 +24,7 @@ const suggestedQuestions = [
 ];
 
 export default function AIAssistant({ isOpen, onClose }) {
+  const { getToken } = useAuth();
   const [messages, setMessages] = useState([welcomeMessage]);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -71,9 +73,18 @@ export default function AIAssistant({ isOpen, onClose }) {
     setIsSending(true);
 
     try {
+      const sessionToken = await getToken();
+
+      if (!sessionToken) {
+        throw new Error("Your session has expired. Please sign in again.");
+      }
+
       const response = await fetch("/api/ai/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + sessionToken,
+        },
         body: JSON.stringify({
           messages: nextMessages
             .filter((message) => message.role !== "error")
@@ -148,7 +159,7 @@ export default function AIAssistant({ isOpen, onClose }) {
 
         <div className="ai-chat-context">
           <Sparkles size={14} />
-          <span>Ask freely. No account or sign-in needed.</span>
+          <span>Your private study session · secured by Clerk.</span>
         </div>
 
         <div className="ai-chat-messages" aria-live="polite">
