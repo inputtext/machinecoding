@@ -8,13 +8,15 @@ The visual direction takes inspiration from the supplied reference: soft lavende
 
 - Responsive React landing page
 - Reusable feature tiles and brand component
-- Interactive subject map with selectable topics
-- Subject search
-- Shared-material preview
+- Interactive subject map with selectable topics and search
+- Public AI chat panel with suggested questions and multi-turn chat
+- Express API proxy for Groq chat completions
+- Backend-only Groq API key handling
+- Per-IP chat rate limiting
 - GSAP entrance and scroll animations
 - Reduced-motion support
 
-The backend is not connected yet. Authentication, real-time study rooms, persistent material uploads, Groq-powered answers and learning analytics are later milestones. Buttons that depend on those services are clearly marked as preview interactions.
+No login is required to use the AI chat. Study-room collaboration, uploads, document-aware answers and learning analytics will be developed in later milestones. The current AI chat answers general questions and does not yet read uploaded study materials.
 
 ## Tech
 
@@ -29,14 +31,13 @@ The backend is not connected yet. Authentication, real-time study rooms, persist
 Use Node.js 20.19+.
 
 ~~~bash
-git clone https://github.com/inputtext/machinecoding.git
+git clone -b feature/landing-page https://github.com/inputtext/machinecoding.git
 cd machinecoding
-git checkout feature/landing-page
 npm install
 npm run dev
 ~~~
 
-Open the local URL printed by Vite, usually http://localhost:5173.
+The Express server serves the Vite app and API from one origin. Open http://localhost:5000 unless you have changed `PORT` in your environment file.
 
 Create a production build:
 
@@ -49,21 +50,27 @@ npm run preview
 
 The Groq API key belongs on the backend only. Do not put it in the React client or name it with a `VITE_` prefix.
 
-On Windows PowerShell, create your local environment file:
+The server loads either the project-root `.env` or `server/.env`. If you already created the root `.env`, you can keep the key there. Otherwise, on Windows PowerShell run:
 
 ```powershell
 Copy-Item server/.env.example server/.env
 ```
 
-Then open `server/.env` and replace the placeholder:
+Then open the environment file you chose and set:
 
 ```env
 GROQ_API_KEY=your_actual_groq_api_key
+GROQ_MODEL=llama-3.3-70b-versatile
+PORT=5000
 ```
 
-The committed `server/.env.example` is only a template. The real `server/.env` is ignored by Git and must never be committed or shared.
+The committed `server/.env.example` is only a template. Your real `.env` is ignored by Git and must never be committed or shared. Restart the dev server after changing environment variables.
 
-The Express backend has not been added yet, so this variable is prepared for the backend milestone and is not read by the current frontend-only landing page.
+### AI chat API
+
+The browser sends chat history to `POST /api/ai/chat`. Express validates the message list, applies a small per-IP rate limit, and calls Groq from the server. The API key is never sent to the browser.
+
+The current assistant is a general study helper. It does not yet have access to uploaded documents; document-aware answers will be added with the materials/RAG milestone.
 
 ## Project structure
 
@@ -71,17 +78,22 @@ The Express backend has not been added yet, so this variable is prepared for the
 machinecoding/
 ├── client/
 │   ├── index.html
-│   ├── vite.config.js
 │   └── src/
 │       ├── components/
+│       │   ├── AIAssistant.jsx
 │       │   ├── FeatureTile.jsx
 │       │   ├── Logo.jsx
 │       │   └── StudyMap.jsx
-│       ├── data/
-│       │   └── studyData.js
+│       ├── data/studyData.js
 │       ├── App.jsx
 │       ├── main.jsx
 │       └── styles.css
+├── server/
+│   ├── src/
+│   │   ├── routes/ai.routes.js
+│   │   ├── services/groq.service.js
+│   │   └── server.js
+│   └── .env.example
 ├── package.json
 └── README.md
 ~~~
@@ -90,7 +102,11 @@ machinecoding/
 
 - **client/src/data/studyData.js** — edit feature tiles, example members, subjects and shared materials.
 - **client/src/components/StudyMap.jsx** — map nodes, search and selected-subject details.
-- **client/src/App.jsx** — page layout, navigation and GSAP animation timeline.
+- **client/src/components/AIAssistant.jsx** — chat panel, message history, loading states and request handling.
+- **client/src/App.jsx** — page layout, navigation, assistant open/close controls and GSAP animation timeline.
+- **server/src/routes/ai.routes.js** — public AI endpoint validation and rate limiting.
+- **server/src/services/groq.service.js** — server-side Groq request and error handling.
+- **server/src/server.js** — Express server, environment loading and Vite integration.
 - **client/src/styles.css** — colour palette, spacing, responsive layout, shadows and component styling.
 
 ## Animation notes
@@ -99,9 +115,8 @@ GSAP animates the initial page entrance and reveals the lower feature cards when
 
 ## Next milestones
 
-1. Add the Express API and MongoDB models.
-2. Add authentication and protected study rooms.
-3. Add Socket.IO messaging and live room presence.
-4. Add PDF uploads, text extraction and document chunking.
-5. Add retrieval-augmented answers using Groq for generation.
-6. Add learning activity and progress tracking.
+1. Add Socket.IO messaging and live room presence without requiring login for the first demo.
+2. Add optional accounts and persistent study rooms.
+3. Add PDF uploads, text extraction and document chunking.
+4. Add retrieval-augmented answers so the AI can cite uploaded study material.
+5. Add learning activity and progress tracking.
