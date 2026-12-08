@@ -13,10 +13,10 @@
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "@clerk/react": "^6.20.1"
+    "@clerk/react": "^6.20.1",
+    "@vitejs/plugin-react": "^6.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.1"
   }
 }
