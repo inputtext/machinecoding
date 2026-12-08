@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { getAuth } from "@clerk/express";
 import { rateLimit } from "express-rate-limit";
 import { createGroqReply } from "../services/groq.service.js";
 
@@ -16,6 +17,20 @@ const chatLimiter = rateLimit({
 
 router.post("/chat", chatLimiter, async (req, res) => {
   try {
+    if (!process.env.CLERK_SECRET_KEY || !process.env.CLERK_PUBLISHABLE_KEY) {
+      return res.status(503).json({
+        error: "Clerk authentication is not configured on the server yet.",
+      });
+    }
+
+    const { isAuthenticated, userId } = getAuth(req);
+
+    if (!isAuthenticated || !userId) {
+      return res.status(401).json({
+        error: "Please sign in to use the StudyCircle AI assistant.",
+      });
+    }
+
     const incomingMessages = req.body?.messages;
 
     if (!Array.isArray(incomingMessages) || incomingMessages.length === 0) {
