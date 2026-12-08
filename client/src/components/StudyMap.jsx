@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { sharedMaterials, studyTopics } from "../data/studyData.js";
 
-export default function StudyMap({ selectedTopic, onSelectTopic }) {
+export default function StudyMap({ selectedTopic, onSelectTopic, onAskAI }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -49,10 +49,10 @@ export default function StudyMap({ selectedTopic, onSelectTopic }) {
           >
             {searchOpen ? <X size={18} /> : <Search size={18} />}
           </button>
-          <a className="ai-action" href="#ai-preview">
+          <button className="ai-action" type="button" onClick={onAskAI}>
             <Sparkles size={15} />
             <span>Ask AI</span>
-          </a>
+          </button>
           <button
             className="round-action add-action"
             type="button"
