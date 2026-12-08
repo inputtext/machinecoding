@@ -1,0 +1,19 @@
+{
+  "name": "machinecoding",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=machinecoding-server",
+    "build": "npm run build --workspace=machinecoding-client && npm run check:server",
+    "start": "npm run start --workspace=machinecoding-server",
+    "check:server": "node --check server/src/server.js && node --check server/src/routes/ai.routes.js && node --check server/src/services/groq.service.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
