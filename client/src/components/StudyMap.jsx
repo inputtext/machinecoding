@@ -26,6 +26,7 @@ export default function StudyMap({ selectedTopic, onSelectTopic }) {
   }, [query]);
 
   const activeTopic = studyTopics.find((topic) => topic.id === selectedTopic);
+  const ActiveTopicIcon = activeTopic ? activeTopic.icon : null;
 
   return (
     <section className="map-panel" id="workspace" aria-labelledby="map-title">
@@ -162,7 +163,7 @@ export default function StudyMap({ selectedTopic, onSelectTopic }) {
       <div className="map-bottom">
         <div className="selected-topic">
           <span className="selected-mark">
-            {activeTopic ? <activeTopic.icon size={17} /> : <Sparkles size={17} />}
+            {ActiveTopicIcon ? <ActiveTopicIcon size={17} /> : <Sparkles size={17} />}
           </span>
           <span>
             <small>SELECTED SUBJECT</small>
