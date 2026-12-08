@@ -1,5 +1,5 @@
 const GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions";
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_MODEL = "openai/gpt-oss-120b";
 
 const SYSTEM_PROMPT = [
   "You are StudyCircle AI, a friendly and reliable study companion for college students.",
@@ -57,6 +57,10 @@ export async function createGroqReply(messages) {
       error.statusCode = 429;
       error.publicMessage =
         "The AI is receiving too many requests right now. Please wait a moment and try again.";
+    } else if (response.status === 404) {
+      error.statusCode = 502;
+      error.publicMessage =
+        "Groq could not find the configured model. Check GROQ_MODEL in server/.env or use the current default model.";
     } else {
       error.statusCode = 502;
       error.publicMessage =
