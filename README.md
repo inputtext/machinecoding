@@ -45,6 +45,26 @@ npm run build
 npm run preview
 ~~~
 
+## Backend environment variables
+
+The Groq API key belongs on the backend only. Do not put it in the React client or name it with a `VITE_` prefix.
+
+On Windows PowerShell, create your local environment file:
+
+```powershell
+Copy-Item server/.env.example server/.env
+```
+
+Then open `server/.env` and replace the placeholder:
+
+```env
+GROQ_API_KEY=your_actual_groq_api_key
+```
+
+The committed `server/.env.example` is only a template. The real `server/.env` is ignored by Git and must never be committed or shared.
+
+The Express backend has not been added yet, so this variable is prepared for the backend milestone and is not read by the current frontend-only landing page.
+
 ## Project structure
 
 ~~~text
