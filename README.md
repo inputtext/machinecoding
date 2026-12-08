@@ -60,7 +60,7 @@ Then open the environment file you chose and set:
 
 ```env
 GROQ_API_KEY=your_actual_groq_api_key
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 PORT=5000
 ```
 
