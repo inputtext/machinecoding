@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -16,6 +16,7 @@ import {
 import Logo from "./components/Logo.jsx";
 import FeatureTile from "./components/FeatureTile.jsx";
 import StudyMap from "./components/StudyMap.jsx";
+import AIAssistant from "./components/AIAssistant.jsx";
 import { members, quickActions } from "./data/studyData.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,6 +35,7 @@ export default function App() {
   const [activeNav, setActiveNav] = useState("Home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [showNotice, setShowNotice] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
 
   useEffect(() => {
     const page = pageRef.current;
@@ -102,6 +104,16 @@ export default function App() {
     setMenuOpen(false);
   }
 
+  const closeAiPanel = useCallback(() => {
+    setAiOpen(false);
+  }, []);
+
+  function openAiPanel() {
+    setActiveNav("AI tutor");
+    setMenuOpen(false);
+    setAiOpen(true);
+  }
+
   function handleNotice() {
     setShowNotice(true);
     window.setTimeout(() => setShowNotice(false), 2800);
@@ -126,7 +138,15 @@ export default function App() {
                   href={item.href}
                   key={item.label}
                   className={activeNav === item.label ? "nav-link active" : "nav-link"}
-                  onClick={() => handleNavClick(item.label)}
+                  onClick={(event) => {
+                    if (item.label === "AI tutor") {
+                      event.preventDefault();
+                      openAiPanel();
+                      return;
+                    }
+
+                    handleNavClick(item.label);
+                  }}
                 >
                   {item.label}
                 </a>
@@ -239,6 +259,7 @@ export default function App() {
             <StudyMap
               selectedTopic={selectedTopic}
               onSelectTopic={setSelectedTopic}
+              onAskAI={openAiPanel}
             />
           </div>
         </div>
@@ -279,8 +300,8 @@ export default function App() {
                 Ask questions with your shared materials as context, not just
                 whatever the internet says.
               </p>
-              <button type="button" onClick={handleNotice}>
-                AI workspace is coming next <ArrowUpRight size={15} />
+              <button type="button" onClick={openAiPanel}>
+                Open your AI study buddy <ArrowUpRight size={15} />
               </button>
             </article>
 
@@ -314,6 +335,8 @@ export default function App() {
           This interaction will be connected in the next build phase.
         </div>
       )}
+
+      <AIAssistant isOpen={aiOpen} onClose={closeAiPanel} />
     </main>
   );
 }
